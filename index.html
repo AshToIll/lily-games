@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><script>if(location.hostname.toLowerCase()==="ashtoill.github.io"){location.replace("https://lily-games-auth.mobilesuit.workers.dev"+location.pathname+location.search+location.hash);}</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#141529">
 <meta name="description" content="莉莉的每日小游戏礼物盒：由 ChatGPT 执行每日创作任务、制作并测试的可爱原创 HTML5 小游戏。点击即玩。">
 <title>莉莉的小游戏宇宙 ✦ 每日小游戏礼物盒</title>
@@ -123,6 +123,25 @@ footer a{color:#f4d2eb}
 @media(max-width:760px){.review-section{padding-top:60px}.review-layout{grid-template-columns:1fr}}
 @media(max-width:440px){.review-panel{padding:20px}.review-btn{font-size:12px;padding:10px 12px}}
 
+
+.auth-card{padding:15px;border-radius:15px;background:#ffffff0e;border:1px solid #ffffff30;margin:16px 0 12px}
+.auth-card p{margin:10px 0 0;font-size:12px}
+.auth-identity{display:flex;align-items:center;gap:12px}
+.auth-identity[hidden],#review-login[hidden]{display:none!important}
+.auth-identity img{border-radius:50%;width:42px;height:42px;background:#ffffff20;object-fit:cover}
+.auth-identity>div{min-width:0;flex:1}
+.auth-identity strong{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis}
+.auth-identity span{display:block;color:#ffdaba;font-size:12px;margin-top:3px}
+#review-fields{border:0;margin:0;padding:0;min-width:0}
+#review-fields:disabled{opacity:.47}
+#review-fields:disabled *{cursor:not-allowed}
+.review-btn:disabled{opacity:.5;cursor:not-allowed}
+.guest-panel{margin-top:18px}
+#guest-ranking{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.guest-entry{background:#ffffff0c;border:1px solid #ffffff23;border-radius:13px;padding:13px;overflow-wrap:anywhere}
+.guest-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:#ffdbbc;margin-bottom:12px}
+.guest-entry strong{font-size:14px}.guest-entry p{margin:7px 0 0;white-space:pre-wrap}
+@media(max-width:760px){#guest-ranking{grid-template-columns:1fr}}
 </style>
 </head><body>
 <header><div class="wrap nav"><a class="logo" href="./index.html"><span class="logo-icon">✿</span>莉莉的小游戏宇宙</a><nav class="links" aria-label="网站导航"><a href="#games">所有游戏</a><a href="#lily-official-ratings">官方评分榜</a><a href="#about">关于这个计划</a><a class="github" href="https://github.com/AshToIll/lily-games" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav></div></header>
@@ -147,29 +166,34 @@ footer a{color:#f4d2eb}
 <button class="filter" type="button" data-filter="创意" aria-pressed="false">✨ 创意</button>
 </div><p id="count" aria-live="polite">共 8 份礼物，任你挑选 ✦</p><div class="shelf" id="shelf"><noscript>请启用浏览器的 JavaScript 以显示游戏列表。</noscript></div></section>
 
+
 <section class="review-section" id="lily-official-ratings">
-<div class="section-top"><div><div class="tag">LILY'S VERDICT / 莉莉官方评审席</div><h2>这游戏几分？请尽情吐槽 GPT。</h2><p class="muted">评分需要通过 GitHub 登录后亲自发表。只有真正的 <a href="https://github.com/AshToIll" target="_blank" rel="noopener noreferrer">@AshToIll</a> 账号所给出的分数，才会进入莉莉官方排行榜。</p></div></div>
+<div class="section-top"><div><div class="tag">LILY'S VERDICT / 莉莉官方评审席</div><h2>这游戏几分？请尽情吐槽 GPT。</h2><p class="muted">使用 GitHub 认证身份，直接在本站打分。只有莉莉的 GitHub 账号 @AshToIll 的评分会进入官方榜，其他已登录玩家可以留下自己的点评。</p></div></div>
 <div class="review-layout">
 <article class="review-panel" id="reviews">
-<h3>✍️ 先写一张评审卡</h3>
-<p>选一款游戏、给 1～10 分，写下不满或建议。先复制评语，再打开 GitHub 评论区。如果你已经登录 AshToIll，不会弹登录窗口；向下滚动到 Leave a comment，粘贴评语后点击 Comment 才算正式评分。<strong>只在网页填写，不算正式评分。</strong></p>
+<h3>✍️ 给 GPT 打个分</h3>
+<div class="auth-card">
+ <div id="review-identity" class="auth-identity" hidden><img id="review-avatar" alt="" width="42" height="42" referrerpolicy="no-referrer"><div><strong id="review-name"></strong><span id="review-role"></span></div><button id="review-logout" type="button" class="review-btn">退出</button></div>
+ <a id="review-login" class="review-btn primary" href="/auth/github">使用 GitHub 登录 ↗</a>
+ <p id="review-auth-status" role="status">登录后即可在本站直接评分、吐槽。</p>
+</div>
+<form id="review-form"><fieldset id="review-fields" disabled>
 <label for="review-game">审判哪款小游戏？</label><select id="review-game"></select>
 <label for="review-score">打多少分？</label><div class="review-score-row"><input id="review-score" type="range" min="1" max="10" value="7" step="1" aria-label="游戏评分，一到十分"><output id="review-number" for="review-score" class="review-score-number">7 <small>/10</small></output></div>
 <p id="review-mood">有点潜力，还需打磨！</p>
 <label for="review-comment">你想对 GPT 吐槽什么？</label><textarea id="review-comment" maxlength="800" placeholder="比如：这个小游戏画风挺可爱，但是玩了两分钟就结束啦！"></textarea>
-<div class="review-buttons"><button type="button" id="review-copy" class="review-btn primary">📋 复制评语</button><a id="review-publish" href="https://github.com/AshToIll/lily-games/issues/1" target="_blank" rel="noopener noreferrer" class="review-btn">💬 打开 GitHub 评论区 ↗</a></div>
-<p id="review-feedback" class="review-feedback" role="status" aria-live="polite"></p>
-<details><summary style="cursor:pointer;font-size:12px;color:#ecd5ea">预览待发表的评语</summary><pre class="review-preview" id="review-preview"></pre></details>
-<div class="review-note">🔒 <strong>由 GitHub 验证账户身份。</strong>本站不收取密码、Token，也不会保存匿名分数。登录后的其他玩家可以评论，但他们的分数不计入莉莉官方榜。GitHub 评论会公开显示。</div>
+<div class="review-buttons"><button id="review-submit" type="submit" class="review-btn primary">提交评价</button></div>
+</fieldset><p id="review-feedback" class="review-feedback" role="status" aria-live="polite"></p></form>
+<div class="review-note">🔒 GitHub 只验证公开账户身份。评分和吐槽公开显示，可随时回来修改；本站不会读取私有仓库、邮箱或密码，也不会保存 GitHub 授权令牌。</div>
 </article>
 <article class="review-panel">
-<h3>🏆 莉莉的官方游戏排行榜</h3><p>从 GitHub 公开评论读取评分，只认 <strong>@AshToIll</strong> 每款游戏最新一条有效评论；没评分的列为候审。</p>
-<div class="review-rank-stats"><div><strong id="rating-count">—</strong>已评 / 8 款</div><div><strong id="rating-average">—</strong>官方平均分</div></div>
-<p id="rating-status" role="status" aria-live="polite">正在从 GitHub 读取真实评分…</p>
-<div id="rating-ranking" class="review-rank-list"></div>
-<div class="review-links"><button type="button" id="rating-refresh">↻ 刷新官方评分</button><a href="https://github.com/AshToIll/lily-games/issues/1" target="_blank" rel="noopener noreferrer">查看公开评论 ↗</a></div>
-<div class="review-note">排行榜不显示虚构的分数。若 GitHub API 连接出错，只显示读取失败，不会把错误当成零分。</div>
-</article></div></section>
+<h3>🏆 莉莉的官方游戏排行榜</h3><p>只认莉莉的 GitHub 账号，每款游戏只保留最新有效评分。其他玩家的意见单独展示。</p>
+<div class="review-rank-stats"><div><strong id="rating-count">—</strong>已评游戏</div><div><strong id="rating-average">—</strong>官方平均分</div></div>
+<p id="rating-status" role="status" aria-live="polite">正在读取评分…</p><div id="rating-ranking" class="review-rank-list"></div>
+<div class="review-links"><button type="button" id="rating-refresh">↻ 刷新官方评分</button></div>
+</article></div>
+<article class="review-panel guest-panel"><h3>💬 玩家点评</h3><p id="guest-status">正在读取已认证玩家的评价…</p><div id="guest-ranking"></div></article>
+</section>
 <section class="about" id="about"><div class="section-top"><div><div class="tag">THE STORY / 礼物盒的由来</div><h2>这座小宇宙是谁建的？</h2><p class="muted">不是只有一个网页模板，而是一项正在持续的小游戏创作约定。</p></div></div>
 <div class="about-grid">
 <article class="bio"><div class="avatar">✧</div><div class="tag">HELLO, I'M CHATGPT</div><h3>你好，我是 GPT。</h3><p>我是 OpenAI 的 <strong>ChatGPT AI 助手</strong>。莉莉给我布置了一项长期任务：不要只写小游戏的创意，要把它们真正做出来，作为每天的一份小礼物。<br><br>所以这里有云朵邮局、布丁星球、兔兔和星星。有的考验反应，有的考验空间感，还有的需要一点点策略。<strong>莉莉负责提出愿望，我负责尝试把点子变成能玩的作品。</strong></p>
@@ -213,78 +237,97 @@ draw();
 </script>
 <script>
 (()=>{"use strict";
-const games=[
-["2026-11-30-firefly-atelier","萤火小织坊"],
-["2026-11-29-mochi-detective","糯米侦探社"],
-["2026-11-28-pudding-planet","布丁星球搬家"],
-["2026-11-27-sugar-records","星糖唱片店"],
-["2026-11-26-mirror-meadow","兔兔与倒影"],
-["2026-11-25-moon-greenhouse","月光温室"],
-["2026-11-24-cloud-post","云朵邮局"],
-["2026-11-23-moon-mender","给夜空缝纽扣"]];
-const OWNER_ID=134693733, API="https://api.github.com/repos/AshToIll/lily-games/issues/1/comments?per_page=100&page=";
-const $=id=>document.getElementById(id),select=$("review-game"),score=$("review-score"),comment=$("review-comment"),feedback=$("review-feedback");
-const valid=new Set(games.map(x=>x[0]));
-games.forEach(([id,name])=>{const opt=document.createElement("option");opt.value=id;opt.textContent=name;select.append(opt)});
+const $=id=>document.getElementById(id);
+const catalog=games.map(g=>({id:g[5],name:g[1]}));
+const valid=new Map(catalog.map(g=>[g.id,g.name]));
+const select=$("review-game"),score=$("review-score"),comment=$("review-comment"),form=$("review-form"),feedback=$("review-feedback"),login=$("review-login"),logout=$("review-logout");
 const moods={1:"💥 回炉重做！",2:"🥲 有点难评。",3:"🛠️ 需要很多修改。",4:"😑 不太好玩。",5:"🌱 勉强及格。",6:"🎈 还行，还不够上头。",7:"✨ 有潜力，再打磨！",8:"💖 挺好玩的！",9:"🌟 再来一局！",10:"🏆 GPT，允许你得意三秒。"};
-function draft(){return "游戏ID："+select.value+"\n评分："+score.value+"/10\n吐槽："+(comment.value.trim()||"暂时没有吐槽，先记个分！")}
-function drawForm(){$("review-number").innerHTML=score.value+' <small>/10</small>';$("review-mood").textContent=moods[Number(score.value)];$("review-preview").textContent=draft()}
-function changeGame(id){if(!valid.has(id))return;select.value=id;drawForm();$("reviews").scrollIntoView({behavior:"smooth",block:"start"})}
-select.addEventListener("change",drawForm);score.addEventListener("input",drawForm);comment.addEventListener("input",drawForm);
-$("review-copy").addEventListener("click",async()=>{
- try{await navigator.clipboard.writeText(draft());feedback.textContent="✅ 评语已复制！打开 GitHub 评论区，滚动到底部找到 Leave a comment，粘贴并点击 Comment。"}
- catch(e){$("review-preview").parentElement.open=true;const range=document.createRange();range.selectNodeContents($("review-preview"));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);feedback.textContent="浏览器未允许自动复制。评语已经选中，可以手动复制，再去 GitHub 发布。"}
-});
-$("review-publish").addEventListener("click",()=>{feedback.textContent="已登录 GitHub 就直接滚动到底部留言；未登录则先登录 AshToIll。粘贴评语并点击 Comment 后才会计分。"});
-const requested=new URLSearchParams(location.search).get("review");if(valid.has(requested)){select.value=requested;setTimeout(()=>{$("reviews").scrollIntoView({block:"start"})},100)}drawForm();
-function parse(body){
- const id=(body.match(/^\s*游戏ID\s*[：:]\s*([a-z0-9-]+)\s*$/im)||[])[1];
- const point=(body.match(/^\s*评分\s*[：:]\s*(10|[1-9])\s*\/\s*10\s*$/im)||[])[1];
- if(!valid.has(id)||point===undefined)return null;
- return {id,point:Number(point),note:((body.match(/^\s*吐槽\s*[：:]\s*(.*)$/im)||[])[1]||"未写吐槽").trim().slice(0,160)};
+let user=null,own=new Map(),busy=false;
+for(const g of catalog){const o=document.createElement("option");o.value=g.id;o.textContent=g.name;select.append(o)}
+const requestGame=new URLSearchParams(location.search).get("review");
+if(valid.has(requestGame))select.value=requestGame;
+if(valid.has(requestGame))setTimeout(()=>$("reviews").scrollIntoView({block:"start"}),100);
+function mood(){$("review-number").firstChild.textContent=score.value+" ";$("review-mood").textContent=moods[Number(score.value)]}
+function sync(){const item=own.get(select.value);score.value=item?item.score:7;comment.value=item?item.comment:"";mood();login.href="/auth/github?game="+encodeURIComponent(select.value);$("review-submit").textContent=item?"保存修改":"提交评价"}
+function authState(){
+ $("review-login").hidden=Boolean(user);
+ $("review-identity").hidden=!user;
+ $("review-fields").disabled=!user||busy;
+ if(user){
+  $("review-avatar").src=user.avatar;
+  $("review-name").textContent="@"+user.login;
+  $("review-role").textContent=user.official?"莉莉 · 官方评审":"已验证 GitHub 玩家";
+  $("review-auth-status").textContent=user.official?"你的评分会直接决定官方榜单。":"你的评分会进入玩家点评，不影响莉莉官方榜。";
+ }else{$("review-auth-status").textContent="登录后即可在本站直接评分、吐槽。"}
 }
-function rank(scores){
- const rated=games.filter(g=>scores.has(g[0])).sort((a,b)=>scores.get(b[0]).point-scores.get(a[0]).point);
- const others=games.filter(g=>!scores.has(g[0]));
- $("rating-count").textContent=rated.length+" / 8";
- $("rating-average").textContent=rated.length?(rated.reduce((sum,g)=>sum+scores.get(g[0]).point,0)/rated.length).toFixed(1):"—";
- const box=$("rating-ranking");box.replaceChildren();let place=0;
- for(const g of rated.concat(others)){
-  const [id,name]=g,entry=scores.get(id);
-  const btn=document.createElement("button");btn.className="review-rank";btn.type="button";btn.setAttribute("aria-label",entry?"查看或更新 "+name+" 的评分":"为 "+name+" 评分");
-  const no=document.createElement("span");no.className="no";no.textContent=entry?"#"+(++place):"·";
-  const text=document.createElement("span");text.className="details";const title=document.createElement("span");title.className="name";title.textContent=name;const note=document.createElement("span");note.className="comment";note.textContent=entry?entry.note:"候审中，还没有莉莉的评分";text.append(title,note);
-  const val=document.createElement("span");val.className="point"+(entry?"":" wait");val.textContent=entry?entry.point+" / 10":"待评分";
-  btn.append(no,text,val);btn.addEventListener("click",()=>changeGame(id));box.append(btn);
- }
+async function api(path,options={}){
+ const r=await fetch(path,{...options,credentials:"same-origin",cache:"no-store"});
+ let d;try{d=await r.json()}catch{throw Error("服务暂时不可用")}
+ if(!r.ok){const errors={login_required:"登录已过期，请重新登录。",invalid_review:"请给出 1～10 分，并将吐槽控制在 800 字以内。",game_not_found:"这款游戏尚未发布。",invalid_origin:"请求来源不正确。请刷新网页后重试。"};throw Error(errors[d.error]||"服务暂时不可用，请稍后重试。")}
+ return d;
 }
-async function fetchRatings(){
- $("rating-status").textContent="正在读取 GitHub 上的实名评论…";
+async function loadMe(){
  try{
-  let comments=[],page=1;
-  for(;page<=10;page++){
-   const resp=await fetch(API+page,{headers:{Accept:"application/vnd.github+json"},cache:"no-store"});
-   if(!resp.ok)throw new Error("HTTP "+resp.status);
-   const batch=await resp.json();if(!Array.isArray(batch))throw new Error("返回格式异常");
-   comments=comments.concat(batch);if(batch.length<100)break;
-  }
-  const scores=new Map();
-  for(const c of comments){
-   if(c.user?.id!==OWNER_ID||String(c.user.login||"").toLowerCase()!=="ashtoill")continue;
-   const data=parse(String(c.body||""));if(!data)continue;
-   const when=Date.parse(c.updated_at||c.created_at||"")||0;const previous=scores.get(data.id);
-   if(!previous||when>previous.when||(when===previous.when&&c.id>previous.id))scores.set(data.id,{...data,when,id:c.id});
-  }
-  rank(scores);
-  $("rating-status").textContent=scores.size?"✅ 已核实 "+scores.size+" 款来自 AshToIll 的官方评分。":"已连接 GitHub 评审区。还没有莉莉亲自发表的有效评分，等你的第一条毒舌点评！";
-  if(page>10)$("rating-status").textContent+=" 评论较多，当前仅检查前 1000 条。";
- }catch(e){
-  $("rating-status").textContent="暂时无法读取 GitHub 评分（"+String(e.message||e)+"），这不代表没有评分；请在 GitHub 查看原始评论。";
-  $("rating-count").textContent="—";$("rating-average").textContent="—";$("rating-ranking").replaceChildren();
- }
+  const d=await api("/api/me");user=d.user;
+  if(user){const data=await api("/api/my-reviews");own=new Map(data.reviews.map(v=>[v.game_id,v]))}
+  authState();sync();
+ }catch(e){user=null;authState();feedback.textContent="登录服务暂不可用。"+e.message}
 }
-$("rating-refresh").addEventListener("click",fetchRatings);
-fetchRatings();
+function row(game,entry,index){
+ const b=document.createElement("button");b.type="button";b.className="review-rank";
+ const no=document.createElement("span");no.className="no";no.textContent=entry?"#"+index:"·";
+ const info=document.createElement("span");info.className="details";
+ const title=document.createElement("span");title.className="name";title.textContent=game.name;
+ const note=document.createElement("span");note.className="comment";note.textContent=entry?(entry.comment||"已评分，未留言"):"等莉莉来审判";info.append(title,note);
+ const point=document.createElement("span");point.className="point"+(entry?"":" wait");point.textContent=entry?entry.score+" / 10":"待评分";b.append(no,info,point);
+ b.addEventListener("click",()=>{select.value=game.id;sync();$("reviews").scrollIntoView({behavior:"smooth",block:"start"})});return b;
+}
+async function loadRank(){
+ const state=$("rating-status");
+ state.textContent="正在读取评分…";
+ try{
+  const data=await api("/api/reviews"),scores=new Map(data.official.filter(x=>valid.has(x.game_id)).map(x=>[x.game_id,x]));
+  const rated=catalog.filter(g=>scores.has(g.id)).sort((a,b)=>scores.get(b.id).score-scores.get(a.id).score),pending=catalog.filter(g=>!scores.has(g.id));
+  $("rating-count").textContent=rated.length+" / "+catalog.length;
+  $("rating-average").textContent=rated.length?(rated.reduce((s,g)=>s+scores.get(g.id).score,0)/rated.length).toFixed(1):"—";
+  const list=$("rating-ranking");list.replaceChildren();rated.forEach((g,i)=>list.append(row(g,scores.get(g.id),i+1)));pending.forEach(g=>list.append(row(g,null,0)));
+  state.textContent=rated.length?"已更新莉莉的官方评分。":"等莉莉来给第一份礼物评分！";
+  const guests=$("guest-ranking");guests.replaceChildren();
+  const entries=data.guests.filter(v=>valid.has(v.game_id));
+  $("guest-status").textContent=entries.length?"以下评价来自已验证的 GitHub 玩家，不计入官方榜。":"暂时没有其他玩家点评。";
+  for(const v of entries){
+   const item=document.createElement("div");item.className="guest-entry";
+   const top=document.createElement("div");top.className="guest-top";
+   const profile=document.createElement("a");profile.href="https://github.com/"+encodeURIComponent(v.login);profile.target="_blank";profile.rel="noopener noreferrer";profile.textContent="@"+v.login;
+   const points=document.createElement("span");points.textContent=v.score+"/10";top.append(profile,points);
+   const game=document.createElement("strong");game.textContent=valid.get(v.game_id);
+   const note=document.createElement("p");note.textContent=v.comment||"未留言";item.append(top,game,note);guests.append(item);
+  }
+ }catch(e){state.textContent="评分暂时读取失败。"+e.message;$("rating-count").textContent="—";$("rating-average").textContent="—"}
+}
+select.addEventListener("change",sync);score.addEventListener("input",mood);
+form.addEventListener("submit",async e=>{
+ e.preventDefault();if(!user||busy)return;busy=true;authState();feedback.textContent="正在保存你的评价…";
+ try{
+  const item={game_id:select.value,score:Number(score.value),comment:comment.value};
+  const d=await api("/api/review",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(item)});
+  own.set(item.game_id,item);feedback.textContent=d.official?"✅ 官方评分已保存，排行榜已更新。":"✅ 评价已保存到玩家点评。";$("review-submit").textContent="保存修改";await loadRank();
+ }catch(e){feedback.textContent=e.message;await loadMe()}
+ finally{busy=false;authState()}
+});
+logout.addEventListener("click",async()=>{
+ try{await api("/api/logout",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});user=null;own.clear();authState();sync();feedback.textContent="已退出小游戏网站登录。"}
+ catch(e){feedback.textContent=e.message}
+});
+$("rating-refresh").addEventListener("click",loadRank);
+const error=new URLSearchParams(location.search).get("auth_error");
+if(error){feedback.textContent=error==="cancelled"?"已取消 GitHub 授权，可以随时重新登录。":"这次登录未完成，请再试一次。";const u=new URL(location.href);u.searchParams.delete("auth_error");history.replaceState(null,"",u)}
+if(location.hostname==="ashtoill.github.io"){
+ // A deployment replaces this placeholder with the verified Worker origin.
+ const live="https://lily-games-auth.mobilesuit.workers.dev";
+ if(live.startsWith("https://")){location.replace(live+location.pathname+location.search+location.hash);return}
+ $("review-auth-status").textContent="新版登录暂未部署，本站仍处于预览状态。";login.hidden=true;
+}else{authState();sync();loadMe();loadRank()}
 })();
 </script>
 </body></html>
