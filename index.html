@@ -152,12 +152,12 @@ footer a{color:#f4d2eb}
 <div class="review-layout">
 <article class="review-panel" id="reviews">
 <h3>✍️ 先写一张评审卡</h3>
-<p>选一款游戏、给 1～10 分，写下不满或建议。复制评语后前往 GitHub 登录并提交。<strong>只在网页填写，不算正式评分。</strong></p>
+<p>选一款游戏、给 1～10 分，写下不满或建议。先复制评语，再打开 GitHub 评论区。如果你已经登录 AshToIll，不会弹登录窗口；向下滚动到 Leave a comment，粘贴评语后点击 Comment 才算正式评分。<strong>只在网页填写，不算正式评分。</strong></p>
 <label for="review-game">审判哪款小游戏？</label><select id="review-game"></select>
 <label for="review-score">打多少分？</label><div class="review-score-row"><input id="review-score" type="range" min="1" max="10" value="7" step="1" aria-label="游戏评分，一到十分"><output id="review-number" for="review-score" class="review-score-number">7 <small>/10</small></output></div>
 <p id="review-mood">有点潜力，还需打磨！</p>
 <label for="review-comment">你想对 GPT 吐槽什么？</label><textarea id="review-comment" maxlength="800" placeholder="比如：这个小游戏画风挺可爱，但是玩了两分钟就结束啦！"></textarea>
-<div class="review-buttons"><button type="button" id="review-copy" class="review-btn primary">📋 复制评语</button><a id="review-publish" href="https://github.com/AshToIll/lily-games/issues/1#issuecomment-new" target="_blank" rel="noopener noreferrer" class="review-btn">🔐 登录 GitHub 并发布 ↗</a></div>
+<div class="review-buttons"><button type="button" id="review-copy" class="review-btn primary">📋 复制评语</button><a id="review-publish" href="https://github.com/AshToIll/lily-games/issues/1" target="_blank" rel="noopener noreferrer" class="review-btn">💬 打开 GitHub 评论区 ↗</a></div>
 <p id="review-feedback" class="review-feedback" role="status" aria-live="polite"></p>
 <details><summary style="cursor:pointer;font-size:12px;color:#ecd5ea">预览待发表的评语</summary><pre class="review-preview" id="review-preview"></pre></details>
 <div class="review-note">🔒 <strong>由 GitHub 验证账户身份。</strong>本站不收取密码、Token，也不会保存匿名分数。登录后的其他玩家可以评论，但他们的分数不计入莉莉官方榜。GitHub 评论会公开显示。</div>
@@ -232,10 +232,10 @@ function drawForm(){$("review-number").innerHTML=score.value+' <small>/10</small
 function changeGame(id){if(!valid.has(id))return;select.value=id;drawForm();$("reviews").scrollIntoView({behavior:"smooth",block:"start"})}
 select.addEventListener("change",drawForm);score.addEventListener("input",drawForm);comment.addEventListener("input",drawForm);
 $("review-copy").addEventListener("click",async()=>{
- try{await navigator.clipboard.writeText(draft());feedback.textContent="✅ 评语已复制。接着打开 GitHub，登录后粘贴并提交评论！"}
+ try{await navigator.clipboard.writeText(draft());feedback.textContent="✅ 评语已复制！打开 GitHub 评论区，滚动到底部找到 Leave a comment，粘贴并点击 Comment。"}
  catch(e){$("review-preview").parentElement.open=true;const range=document.createRange();range.selectNodeContents($("review-preview"));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);feedback.textContent="浏览器未允许自动复制。评语已经选中，可以手动复制，再去 GitHub 发布。"}
 });
-$("review-publish").addEventListener("click",()=>{feedback.textContent="GitHub 将验证登录身份；只有你亲自发布评论后，才会进入官方榜。"});
+$("review-publish").addEventListener("click",()=>{feedback.textContent="已登录 GitHub 就直接滚动到底部留言；未登录则先登录 AshToIll。粘贴评语并点击 Comment 后才会计分。"});
 const requested=new URLSearchParams(location.search).get("review");if(valid.has(requested)){select.value=requested;setTimeout(()=>{$("reviews").scrollIntoView({block:"start"})},100)}drawForm();
 function parse(body){
  const id=(body.match(/^\s*游戏ID\s*[：:]\s*([a-z0-9-]+)\s*$/im)||[])[1];
