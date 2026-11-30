@@ -11,9 +11,15 @@
 .bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-top:18px;color:#cfc8e3;font-size:13px}.hint{line-height:1.7;flex:1}.hint b{color:#fff0fb}.btn{cursor:pointer;border:0;border-radius:100px;padding:13px 22px;color:#332240;font-weight:800;background:linear-gradient(135deg,#ffe4ef,#c9ceff);box-shadow:0 6px 24px #f7a4ec35;transition:transform .15s,filter .15s;font-size:14px}.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}.btn:active{transform:translateY(1px)}
 footer{font-size:12px;color:#9891b6;margin-top:17px;text-align:center;line-height:1.7}.progress{height:7px;width:100%;background:#ffffff13;border-radius:100px;margin-top:8px;overflow:hidden}.progress>div{height:100%;background:linear-gradient(90deg,#ffafd4,#c5d9ff);width:0%;border-radius:100px;transition:width .35s}
 @media(max-width:600px){.page{padding:16px 12px}.pill{font-size:11px;padding:9px}.stat{padding:10px}.stat strong{font-size:19px}.stage{padding:5px;border-radius:16px}canvas{border-radius:12px}.bar{gap:6px;margin:13px 0}.hint{font-size:12px}}
+
+.lily-site-nav{position:fixed!important;z-index:2147483600!important;top:9px!important;right:10px!important;display:flex!important;align-items:center!important;gap:6px!important;padding:5px!important;border:1px solid #ffe0b899!important;border-radius:999px!important;background:rgba(29,27,49,.93)!important;box-shadow:0 7px 28px #0005!important;backdrop-filter:blur(10px)!important;font-family:system-ui,"PingFang SC",sans-serif!important}
+.lily-site-nav a{display:inline-flex!important;align-items:center!important;justify-content:center!important;text-decoration:none!important;border-radius:999px!important;min-height:35px!important;font-size:12px!important;line-height:1.2!important;font-weight:850!important;padding:9px 12px!important;color:#fff3fc!important;white-space:nowrap!important}
+.lily-site-nav .lily-home{background:#ffdfb8!important;color:#32213c!important}.lily-site-nav .lily-rate{background:#ffffff22!important;color:#fff4fb!important}
+.lily-site-nav a:focus-visible{outline:3px solid #ffdfb8!important}
+@media(max-width:480px){.lily-site-nav{top:5px!important;right:5px!important}.lily-site-nav a{font-size:11px!important;padding:8px 9px!important;min-height:31px!important}}
 </style>
 </head>
-<body>
+<body><nav class="lily-site-nav" id="lily-site-nav" aria-label="游戏返回与评价导航"><a class="lily-home" href="../index.html">← 返回礼物盒</a><a class="lily-rate" href="../index.html?review=2026-11-23-moon-mender#reviews">⭐ 评分吐槽</a></nav>
 <div class="page">
  <header class="top"><div><div class="eyebrow">LILY'S TINY UNIVERSE · DAY 001</div><h1 class="title">给夜空<em>缝纽扣</em> <span aria-hidden="true">✦</span></h1><p class="sub">夜空裂开了小口子。牵起星星的手，用一根光线，把宇宙轻轻缝好。</p></div><div class="pill">✉️ 今日礼物 · 2026.11.23</div></header>
  <div class="bar"><div class="stat"><small>已修补的裂缝</small><strong id="count">0 / 9</strong><div class="progress"><div id="progress"></div></div></div><div class="stat"><small>剩余时间</small><strong id="clock">90 s</strong></div><div class="stat"><small>收集的星光</small><strong id="score">0 ✧</strong></div></div>

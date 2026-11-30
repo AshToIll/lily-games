@@ -18,3 +18,7 @@
 ## GitHub Pages
 
 将本仓库设为 Public，在 Settings → Pages 选择 `Deploy from a branch`、`main`、`/(root)`；启用后可通过 `https://AshToIll.github.io/lily-games/` 访问。自定义域名可在发布成功后另行配置。
+
+## GitHub 身份认证与官方评价
+
+只有在 GitHub 登录后，才能到 Issues #1 发表评论。网站不接收匿名评分，也不索取密码或 Token。评分评论格式为单独一行 游戏ID：对应游戏目录 和 评分：8/10，可附 吐槽：文本。网站通过 GitHub 评论 API 核对账号 ID 134693733 与用户名 AshToIll，每个游戏只读取其最新有效评分生成官方榜。其他账号评论不计入官方分数。每个游戏有返回礼物盒和评分吐槽的快捷入口。

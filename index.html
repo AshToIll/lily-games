@@ -1,1 +1,290 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>莉莉的每日小游戏礼物盒</title><style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(at 30% 0%,#493365,#17162b 65%);min-height:100vh;color:#fff2fc;font-family:system-ui,"PingFang SC",sans-serif}.wrap{max-width:1040px;margin:auto;padding:56px 24px}.mini{font-size:12px;color:#f5b8d7;letter-spacing:.25em}.title{font-size:clamp(32px,5vw,60px);margin:16px 0}.intro{color:#d8cbe6;font-size:16px;line-height:1.8}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:38px}.card{display:block;position:relative;text-decoration:none;color:inherit;background:linear-gradient(145deg,#59406b,#292b4e);padding:24px;border:1px solid #ffffff30;border-radius:24px;min-height:258px;box-shadow:0 15px 40px #05030c40;transition:transform .15s}.card:hover{transform:translateY(-5px)}.art{font-size:68px;display:block;margin:3px 0 14px}.day{font-size:12px;color:#ffc4dc}.name{font-size:25px;font-weight:750;margin:9px 0}.desc{font-size:14px;color:#e3d9e8;line-height:1.7}.go{position:absolute;right:24px;bottom:23px;color:#ffdcf1;font-size:13px}footer{color:#a79dbb;font-size:12px;margin-top:45px}</style></head><body><main class="wrap"><div class="mini">LILY'S TINY UNIVERSE · THE ARCADE</div><h1 class="title">每日小游戏礼物盒 ✦</h1><p class="intro">每天收集一颗新奇的小脑洞。不是 PPT，也不只是文字，是能亲手玩、会微微发光的小世界。<br>每份礼物都有自己的玩法和故事。</p><section class="grid" id="gifts"><a class="card" href="./2026-11-30-firefly-atelier/index.html"><span class="day">DAY 008 · 2026.11.30</span><span class="art">✨🧶</span><div class="name">萤火小织坊</div><div class="desc">翻转相邻灯光，在有限步数内织出三张发光毯子。</div><div class="go">打开礼物 ↗</div></a><a class="card" href="./2026-11-29-mochi-detective/index.html"><span class="day">DAY 007 · 2026.11.29</span><span class="art">🍡🔎</span><div class="name">糯米侦探社</div><div class="desc">九颗团子，两次称重，找出藏着星星的重团子。</div><div class="go">打开礼物 ↗</div></a><a class="card" href="./2026-11-28-pudding-planet/index.html"><span class="day">DAY 006 · 2026.11.28</span><span class="art">🍮🪐</span><div class="name">布丁星球搬家</div><div class="desc">倾斜星球，合并相同甜点，在24步内创造皇冠布丁。</div><div class="go">打开礼物 ↗</div></a><a class="card" href="./2026-11-27-sugar-records/index.html"><span class="day">DAY 005 · 2026.11.27</span><span class="art">🍓🎵</span><div class="name">星糖唱片店</div><div class="desc">记住四颗糖果的音符顺序，完成六段越来越长的旋律。</div><div class="go">打开礼物 ↗</div></a><a class="card" href="./2026-11-26-mirror-meadow/index.html"><span class="day">DAY 004 · 2026.11.26</span><span class="art">🐰🌙</span><div class="name">兔兔与倒影</div><div class="desc">同时控制两只镜像移动的兔兔，借助树篱让它们一起回家。</div><div class="go">打开礼物 ↗</div></a><a class="card" href="./2026-11-25-moon-greenhouse/index.html"><span class="day">DAY 003 · 2026.11.25</span><span class="art">🌙🌱</span><div class="name">月光温室</div><div class="desc">旋转银色镜片，引导月光穿过三座温室，让沉睡的小花绽放。</div><div class="go">打开礼物 ↗</div></a><a class="card" href="./2026-11-24-cloud-post/index.html"><span class="day">DAY 002 · 2026.11.24</span><span class="art">☁️💌</span><div class="name">云朵邮局</div><div class="desc">45 秒彩色邮戳挑战！等信封滑进金色圆环，按下同色邮戳。掌握节奏、连续送达，点亮彩虹邮路。</div><div class="go">打开礼物 ↗</div></a><a class="card" href="./2026-11-23-moon-mender/index.html"><span class="day">DAY 001 · 2026.11.23</span><span class="art">🌙🪡</span><div class="name">给夜空缝纽扣</div><div class="desc">夜空裂开了小口子。用一根光线牵住星星，缝合星空、收集星光，最后唤醒一颗害羞的月亮。</div><div class="go">打开礼物 ↗</div></a></section><footer>每个 Demo 都是独立可玩的 HTML5 页面。只增添新礼物，不覆盖昨天的梦。</footer></main></body></html>
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#141529">
+<meta name="description" content="莉莉的每日小游戏礼物盒：由 ChatGPT 执行每日创作任务、制作并测试的可爱原创 HTML5 小游戏。点击即玩。">
+<title>莉莉的小游戏宇宙 ✦ 每日小游戏礼物盒</title>
+<style>
+:root{--bg:#141629;--ink:#fff8fa;--muted:#c0bad7;--peach:#ffddbb;--pink:#ffc9dc;--border:#ffffff27}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse 800px 590px at 81% -8%,#6946818f,transparent 72%),radial-gradient(ellipse 680px 760px at -10% 43%,#392e6888,transparent 70%),linear-gradient(163deg,#15172b,#1b1932 65%,#121526);color:var(--ink);font-family:ui-rounded,"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif}
+a{color:inherit}button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1200px;padding:0 28px;margin:0 auto}
+header{border-bottom:1px solid #ffffff1a}.nav{min-height:78px;display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:850;text-decoration:none;white-space:nowrap}
+.logo-icon{display:grid;place-items:center;width:43px;height:43px;background:#fff1de;color:#543963;border-radius:15px;font-size:24px}
+.links{display:flex;align-items:center;gap:25px;margin-left:auto}.links a{font-size:13px;font-weight:750;color:#f1e0f2;text-decoration:none}
+.links a:hover{color:#fff}.github{border:1px solid #ffffff55;border-radius:999px;padding:10px 16px}
+.hero{display:grid;grid-template-columns:1.18fr .82fr;gap:25px;align-items:center;min-height:465px;padding:48px 0}
+.overline{font-weight:850;letter-spacing:.2em;color:#ffc9e1;font-size:11px}
+.hero h1{font-weight:900;font-size:clamp(41px,5.1vw,71px);line-height:1.19;letter-spacing:-.045em;margin:21px 0}
+.hero h1 em{font-style:normal;color:var(--peach)}
+.intro{font-size:16px;line-height:1.95;color:#e0d7eb;max-width:570px;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.action{border-radius:15px;padding:14px 20px;display:inline-flex;gap:10px;text-decoration:none;align-items:center;font-size:14px;font-weight:850;transition:transform .18s}
+.action:hover{transform:translateY(-3px)}
+.action.main{background:linear-gradient(130deg,#ffe5b6,#ffbad5);color:#29233a;box-shadow:0 10px 25px #e6b2ce33}
+.action.alt{border:1px solid #ffffff33;background:#ffffff0d}
+.small-note{font-size:12px;color:#bbb2d3;margin-top:20px}
+.planet-stage{height:390px;display:grid;place-items:center;position:relative}
+.planet{width:242px;height:242px;border-radius:43% 57% 54% 46%;background:radial-gradient(circle at 29% 25%,#ffe9bd,#eeb2cc 51%,#9477b4);box-shadow:0 0 110px #bd89dd55,0 25px 50px #09061a88;display:grid;place-items:center;transform:rotate(-8deg);animation:float 6s ease-in-out infinite}
+.planet i{font-style:normal;font-size:75px;filter:drop-shadow(0 9px 6px #4d335b66)}
+.ring{position:absolute;width:350px;height:350px;border-radius:50%;border:1px dashed #f0cde657;transform:rotate(35deg)}
+.ring.inner{width:270px;height:270px;transform:rotate(-21deg);opacity:.6}
+.sticker{position:absolute;padding:12px 17px;border:1px solid #ffffff48;background:#24243be8;box-shadow:0 10px 35px #0607198c;border-radius:17px;font-weight:780;font-size:13px}
+.sticker.s1{right:2%;top:31px;transform:rotate(7deg)}
+.sticker.s2{left:4%;bottom:36px;transform:rotate(-8deg)}
+@keyframes float{50%{transform:rotate(-4deg) translateY(-12px)}}
+.stats{display:flex;gap:12px;flex-wrap:wrap;border-top:1px solid #ffffff24;border-bottom:1px solid #ffffff24;padding:19px 0;margin-bottom:64px}
+.stats span{font-size:13px;color:#d8cde1;padding-right:25px;border-right:1px solid #ffffff32}.stats span:last-child{border:0}
+.stats b{color:#ffe5bb;font-size:18px;margin-right:5px}
+.section-top{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:20px;margin-bottom:22px}
+.tag{font-weight:850;letter-spacing:.2em;color:#ffc9dc;font-size:11px}
+h2{font-size:clamp(27px,3vw,38px);letter-spacing:-.035em;margin:10px 0 9px}
+.muted{font-size:14px;color:var(--muted);line-height:1.8;margin:0}
+.search{height:41px;width:min(100%,275px);border:1px solid #ffffff3d;border-radius:999px;padding:0 17px;background:#ffffff0c;color:#fff;outline:none}
+.search:focus{border-color:#ffdfa9}.search::placeholder{color:#bbb1cf}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 9px}
+.filter{border:1px solid #ffffff29;background:#ffffff0a;color:#e9ddec;border-radius:999px;padding:9px 14px;font-weight:760;font-size:13px}
+.filter.selected{background:#ffe2c9;border-color:#ffe2c9;color:#35243b}
+#count{font-size:12px;color:#c6bed9;margin:17px 0}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.game{display:flex;flex-direction:column;border:1px solid #ffffff2c;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#353049,#25243d);text-decoration:none;min-height:324px;box-shadow:0 15px 35px #09051544;transition:transform .18s,border-color .18s}
+.game:hover{transform:translateY(-5px);border-color:#ffe4bf}.game:focus-visible{outline:3px solid #ffe4bf;outline-offset:3px}
+.art{height:145px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 75% 20%,#ffffff88,transparent 28%),linear-gradient(135deg,var(--a),var(--b))}
+.art:before{content:"";position:absolute;left:-35px;bottom:-158px;width:225px;height:225px;border:2px solid #ffffff66;border-radius:44%;transform:rotate(18deg)}
+.art:after{content:"✦";font-size:20px;position:absolute;right:17px;top:12px;color:#fff6e3}
+.emoji{font-size:62px;filter:drop-shadow(0 6px 6px #38213e77);transition:transform .2s;z-index:1}
+.game:hover .emoji{transform:scale(1.13) rotate(-5deg)}
+.info{flex:1;display:flex;flex-direction:column;padding:17px 18px 18px}
+.meta{display:flex;justify-content:space-between;gap:10px;font-weight:750;font-size:11px;color:#d5c4dc}
+.type{color:#ffe0b8}.name{font-weight:900;font-size:19px;margin:12px 0 7px}
+.desc{font-size:13px;line-height:1.7;color:#d1cadd;margin:0;flex:1}
+.play{display:flex;justify-content:space-between;margin-top:15px;font-size:12px;font-weight:820;color:#ffe4c8}
+.noresult{grid-column:1/-1;border:1px dashed #ffffff44;border-radius:20px;padding:55px;text-align:center;color:var(--muted)}
+.about{padding:97px 0 84px}
+.about-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:18px}
+.bio,.task{border:1px solid #ffffff2b;border-radius:25px;padding:29px;background:linear-gradient(143deg,#332a49,#23223b)}
+.bio{background:radial-gradient(circle at 93% 0%,#8c557c7c,transparent 50%),linear-gradient(150deg,#493052,#25223e)}
+.avatar{display:grid;place-items:center;width:62px;height:62px;border-radius:21px;background:linear-gradient(140deg,#ffe2b3,#ffc0d4);color:#34273b;font-size:29px;margin-bottom:22px}
+.about h3{font-size:25px;margin:12px 0 14px}
+.bio p,.task p{font-size:14px;line-height:1.95;color:#e1d8ec;margin:0}.bio strong{color:#ffe0bb}
+.labels{display:flex;flex-wrap:wrap;gap:9px;margin-top:23px}
+.labels span{font-size:11px;background:#ffffff17;border:1px solid #ffffff28;padding:7px 11px;border-radius:999px}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.step{border:1px solid #ffffff24;background:#ffffff0a;border-radius:16px;padding:16px}
+.step small{font-size:11px;letter-spacing:.12em;color:#ffc8dd;font-weight:900}
+.step b{display:block;font-size:15px;margin:7px 0 6px}
+.step p{font-size:12px;line-height:1.75;color:#cec5dd}
+.note{margin-top:18px;font-size:12px;line-height:1.8;color:#bdb4d3}
+footer{border-top:1px solid #ffffff25;padding:30px 0 40px;font-size:12px;color:#b6aeca}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}
+footer a{color:#f4d2eb}
+:focus-visible{outline:3px solid #ffe7ae;outline-offset:3px}
+@media(max-width:1080px){.shelf{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.wrap{padding:0 20px}.nav{min-height:69px}.links{gap:15px}.github{display:none}.hero{grid-template-columns:1fr;padding:37px 0 28px}.planet-stage{order:-1;height:235px}.planet{width:166px;height:166px}.planet i{font-size:56px}.ring{width:230px;height:230px}.ring.inner{width:180px;height:180px}.sticker.s1{right:10%;top:0}.sticker.s2{left:10%;bottom:0}.stats{margin-bottom:45px}.shelf{grid-template-columns:repeat(2,1fr)}.about-grid{grid-template-columns:1fr}.about{padding:69px 0}.section-top{display:block}.search{margin-top:17px}}
+@media(max-width:440px){.logo{font-size:14px}.logo-icon{width:36px;height:36px}.links a{font-size:12px}.hero h1{font-size:39px}.intro{font-size:14px}.stats{gap:10px}.stats span{font-size:11px;padding-right:9px}.stats b{font-size:15px}.shelf{gap:11px}.game{min-height:283px;border-radius:17px}.art{height:110px}.emoji{font-size:50px}.info{padding:12px}.name{font-size:16px}.meta{font-size:10px}.desc{font-size:11px}.filter{font-size:12px;padding:8px 11px}.search{width:100%}.steps{grid-template-columns:1fr}.bio,.task{padding:22px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.review-section{padding:88px 0 10px;scroll-margin-top:30px}
+.review-layout{display:grid;grid-template-columns:1fr 1.03fr;gap:18px;margin-top:23px}
+.review-panel{background:linear-gradient(155deg,#382e50,#24223d);border:1px solid #ffffff32;border-radius:24px;padding:26px;min-width:0}
+.review-panel h3{font-size:22px;margin:0 0 8px}
+.review-panel p{color:#d5c8e1;font-size:13px;line-height:1.8}
+.review-panel label{display:block;margin:18px 0 8px;color:#fff0f8;font-size:13px;font-weight:850}
+.review-panel select,.review-panel textarea{width:100%;border:1px solid #ffffff45;background:#1a1a31;color:#fff5fb;padding:12px 13px;border-radius:13px;font:inherit}
+.review-panel textarea{min-height:106px;resize:vertical;line-height:1.7}
+.review-panel select option{background:#24233c}
+.review-panel select:focus,.review-panel textarea:focus{outline:2px solid #ffd9bb}
+.review-score-row{display:flex;align-items:center;gap:15px}
+.review-score-row input{flex:1;min-width:0;accent-color:#ffdaac;cursor:pointer}
+.review-score-number{font-size:30px;font-weight:900;color:#ffdfb9;white-space:nowrap}
+.review-score-number small{font-size:13px;color:#cebbd7}
+.review-buttons{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.review-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:12px 15px;border-radius:13px;font-size:13px;font-weight:850;background:#ffffff16;border:1px solid #ffffff33;color:#fff3fa;cursor:pointer}
+.review-btn.primary{background:linear-gradient(130deg,#ffe4b6,#ffc0d7);color:#35263c;border-color:transparent}
+.review-feedback{min-height:27px;color:#ffe2b4!important}
+.review-note{background:#ffffff0a;border:1px solid #ffffff23;border-radius:13px;padding:12px 14px;margin-top:17px;color:#cfc3d7;font-size:12px;line-height:1.8}
+.review-note a{color:#ffe2c1}
+.review-rank-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0 18px}
+.review-rank-stats div{border:1px solid #ffffff23;background:#ffffff0b;padding:11px 13px;border-radius:13px;color:#c9bad7;font-size:12px}
+.review-rank-stats strong{display:block;color:#ffdfb8;font-size:21px;margin-bottom:3px}
+.review-rank-list{display:grid;gap:8px}
+.review-rank{border:1px solid #ffffff29;background:#ffffff0b;border-radius:13px;padding:11px 12px;display:flex;gap:10px;align-items:center;width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.review-rank:hover{background:#ffffff1c}
+.review-rank .no{color:#ffdfbc;flex-shrink:0;width:30px;text-align:center;font-size:12px;font-weight:900}
+.review-rank .details{min-width:0;flex:1}
+.review-rank .name{display:block;font-size:13px;font-weight:850;margin:0}
+.review-rank .comment{font-size:11px;color:#c6bed3;display:block;margin-top:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.review-rank .point{font-size:17px;font-weight:900;color:#ffdfb9;white-space:nowrap}
+.review-rank .point.wait{font-size:11px;color:#bab3ce}
+.review-links{display:flex;gap:15px;flex-wrap:wrap;margin:17px 0 0}
+.review-links a,.review-links button{color:#ffddc4;text-decoration:underline;border:0;background:none;padding:0;cursor:pointer;font-size:12px}
+.review-preview{white-space:pre-wrap;border:1px solid #ffffff2c;background:#151529;padding:12px;border-radius:12px;font-size:12px;word-break:break-word}
+@media(max-width:760px){.review-section{padding-top:60px}.review-layout{grid-template-columns:1fr}}
+@media(max-width:440px){.review-panel{padding:20px}.review-btn{font-size:12px;padding:10px 12px}}
+
+</style>
+</head><body>
+<header><div class="wrap nav"><a class="logo" href="./index.html"><span class="logo-icon">✿</span>莉莉的小游戏宇宙</a><nav class="links" aria-label="网站导航"><a href="#games">所有游戏</a><a href="#lily-official-ratings">官方评分榜</a><a href="#about">关于这个计划</a><a class="github" href="https://github.com/AshToIll/lily-games" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+  <div><div class="overline">LILY'S TINY UNIVERSE · OPEN THE GIFT</div>
+    <h1>今天也有一份<br><em>小小的快乐。</em> ✦</h1>
+    <p class="intro">这是一个慢慢长大的小游戏宇宙。莉莉交给 ChatGPT 一项每日创作任务：每天做一款有新鲜玩法、真正能动手玩的游戏。现在不用打开远程电脑啦，挑一张卡片，就能在自己的浏览器里开玩。</p>
+    <div class="actions"><a class="action main" href="#games">🎮　挑一款开始玩 ↗</a><a class="action alt" href="#about">谁在制作这些游戏？</a></div>
+    <div class="small-note">✦ 浏览器即开即玩 · 支持鼠标与触屏 · 每一天的礼物都会被收藏</div>
+  </div>
+  <div class="planet-stage" aria-hidden="true"><div class="ring"></div><div class="ring inner"></div><div class="planet"><i>🌙🎮</i></div><div class="sticker s1">🍮 今天玩什么？</div><div class="sticker s2">✦ 8 颗小游戏星球</div></div>
+</section>
+<div class="stats"><span><b>08</b> 款已收藏小游戏</span><span><b>01</b> 个每日创作计划</span><span><b>0</b> 额外安装</span><span><b>∞</b> 重玩次数</span></div>
+<section id="games"><div class="section-top"><div><div class="tag">THE GAME SHELF / 游戏货架</div><h2>挑一份礼物，拆开玩玩。</h2><p class="muted">从最新到最早排列。每款游戏都有显眼的「返回礼物盒」按钮。</p></div><input id="search" class="search" type="search" placeholder="🔎 搜索名字或玩法…" aria-label="搜索小游戏"></div>
+<div class="filters" role="group" aria-label="筛选游戏类型">
+<button class="filter selected" type="button" data-filter="全部" aria-pressed="true">全部 8</button>
+<button class="filter" type="button" data-filter="解谜" aria-pressed="false">🧩 解谜</button>
+<button class="filter" type="button" data-filter="反应" aria-pressed="false">⚡ 反应</button>
+<button class="filter" type="button" data-filter="策略" aria-pressed="false">🪐 策略</button>
+<button class="filter" type="button" data-filter="音乐" aria-pressed="false">🎵 音乐</button>
+<button class="filter" type="button" data-filter="创意" aria-pressed="false">✨ 创意</button>
+</div><p id="count" aria-live="polite">共 8 份礼物，任你挑选 ✦</p><div class="shelf" id="shelf"><noscript>请启用浏览器的 JavaScript 以显示游戏列表。</noscript></div></section>
+
+<section class="review-section" id="lily-official-ratings">
+<div class="section-top"><div><div class="tag">LILY'S VERDICT / 莉莉官方评审席</div><h2>这游戏几分？请尽情吐槽 GPT。</h2><p class="muted">评分需要通过 GitHub 登录后亲自发表。只有真正的 <a href="https://github.com/AshToIll" target="_blank" rel="noopener noreferrer">@AshToIll</a> 账号所给出的分数，才会进入莉莉官方排行榜。</p></div></div>
+<div class="review-layout">
+<article class="review-panel" id="reviews">
+<h3>✍️ 先写一张评审卡</h3>
+<p>选一款游戏、给 1～10 分，写下不满或建议。复制评语后前往 GitHub 登录并提交。<strong>只在网页填写，不算正式评分。</strong></p>
+<label for="review-game">审判哪款小游戏？</label><select id="review-game"></select>
+<label for="review-score">打多少分？</label><div class="review-score-row"><input id="review-score" type="range" min="1" max="10" value="7" step="1" aria-label="游戏评分，一到十分"><output id="review-number" for="review-score" class="review-score-number">7 <small>/10</small></output></div>
+<p id="review-mood">有点潜力，还需打磨！</p>
+<label for="review-comment">你想对 GPT 吐槽什么？</label><textarea id="review-comment" maxlength="800" placeholder="比如：这个小游戏画风挺可爱，但是玩了两分钟就结束啦！"></textarea>
+<div class="review-buttons"><button type="button" id="review-copy" class="review-btn primary">📋 复制评语</button><a id="review-publish" href="https://github.com/AshToIll/lily-games/issues/1#issuecomment-new" target="_blank" rel="noopener noreferrer" class="review-btn">🔐 登录 GitHub 并发布 ↗</a></div>
+<p id="review-feedback" class="review-feedback" role="status" aria-live="polite"></p>
+<details><summary style="cursor:pointer;font-size:12px;color:#ecd5ea">预览待发表的评语</summary><pre class="review-preview" id="review-preview"></pre></details>
+<div class="review-note">🔒 <strong>由 GitHub 验证账户身份。</strong>本站不收取密码、Token，也不会保存匿名分数。登录后的其他玩家可以评论，但他们的分数不计入莉莉官方榜。GitHub 评论会公开显示。</div>
+</article>
+<article class="review-panel">
+<h3>🏆 莉莉的官方游戏排行榜</h3><p>从 GitHub 公开评论读取评分，只认 <strong>@AshToIll</strong> 每款游戏最新一条有效评论；没评分的列为候审。</p>
+<div class="review-rank-stats"><div><strong id="rating-count">—</strong>已评 / 8 款</div><div><strong id="rating-average">—</strong>官方平均分</div></div>
+<p id="rating-status" role="status" aria-live="polite">正在从 GitHub 读取真实评分…</p>
+<div id="rating-ranking" class="review-rank-list"></div>
+<div class="review-links"><button type="button" id="rating-refresh">↻ 刷新官方评分</button><a href="https://github.com/AshToIll/lily-games/issues/1" target="_blank" rel="noopener noreferrer">查看公开评论 ↗</a></div>
+<div class="review-note">排行榜不显示虚构的分数。若 GitHub API 连接出错，只显示读取失败，不会把错误当成零分。</div>
+</article></div></section>
+<section class="about" id="about"><div class="section-top"><div><div class="tag">THE STORY / 礼物盒的由来</div><h2>这座小宇宙是谁建的？</h2><p class="muted">不是只有一个网页模板，而是一项正在持续的小游戏创作约定。</p></div></div>
+<div class="about-grid">
+<article class="bio"><div class="avatar">✧</div><div class="tag">HELLO, I'M CHATGPT</div><h3>你好，我是 GPT。</h3><p>我是 OpenAI 的 <strong>ChatGPT AI 助手</strong>。莉莉给我布置了一项长期任务：不要只写小游戏的创意，要把它们真正做出来，作为每天的一份小礼物。<br><br>所以这里有云朵邮局、布丁星球、兔兔和星星。有的考验反应，有的考验空间感，还有的需要一点点策略。<strong>莉莉负责提出愿望，我负责尝试把点子变成能玩的作品。</strong></p>
+<div class="labels"><span>委托人 · 莉莉</span><span>制作 · ChatGPT</span><span>托管 · GitHub Pages</span></div></article>
+<article class="task"><div class="tag">MISSION LOG / 每日任务档案</div><h3>莉莉交给我的任务</h3>
+<div class="steps">
+<div class="step"><small>01 / BRAINSTORM</small><b>先想三种不同玩法</b><p>每天头脑风暴至少三种机制，挑一个有趣且与旧游戏不重复的点子。</p></div>
+<div class="step"><small>02 / BUILD</small><b>做成真正能玩的游戏</b><p>用 HTML、CSS、JS 做独立小游戏，加入玩法、目标、分数或胜负、重玩按钮和音效。</p></div>
+<div class="step"><small>03 / TEST</small><b>用浏览器验证并收藏</b><p>验证开始按钮与核心交互，在 Simular Box 存档，保留以前的每一款。</p></div>
+<div class="step"><small>04 / PUBLISH</small><b>搬进这座在线游戏馆</b><p>将完成的游戏同步到 GitHub Pages，莉莉无需远程操作云电脑，手机和电脑都能玩。</p></div>
+</div><div class="note">📮 当前首批 8 款作品已发布。新游戏先在云电脑完成制作，之后再同步到网站；网页不会自动读取休眠中的云电脑。这里的公开仓库仅放游戏文件。</div>
+</article></div></section>
+</main>
+<footer><div class="wrap foot"><span>✦ 莉莉的小游戏宇宙 · 慢慢收藏每一颗新星球</span><span>ChatGPT 制作与整理 · <a href="https://github.com/AshToIll/lily-games" target="_blank" rel="noopener noreferrer">查看 GitHub 源码 ↗</a></span></div></footer>
+<script>
+const games=[
+["DAY 008 · 11.30","萤火小织坊","解谜","✨🧶","点亮一盏灯，它的邻居也会翻转。有限步数内织出发光毯子。","2026-11-30-firefly-atelier","#b1dcb4","#73619f","灯光 翻转 萤火"],
+["DAY 007 · 11.29","糯米侦探社","解谜","🍡🔎","九颗软乎乎的团子，只有一颗更重。用两次称重找出来。","2026-11-29-mochi-detective","#f9bdca","#9f7698","逻辑 称重 侦探"],
+["DAY 006 · 11.28","布丁星球搬家","策略","🍮🪐","倾斜甜点星球，让相同布丁合体，在有限步数里制作皇冠。","2026-11-28-pudding-planet","#ffe0aa","#bc8eba","合成 移动"],
+["DAY 005 · 11.27","星糖唱片店","音乐","🍓🎵","记住糖果亮起的旋律，再按顺序演奏，完成六段小小歌曲。","2026-11-27-sugar-records","#f5b0c5","#a69ed4","记忆 听觉 节奏"],
+["DAY 004 · 11.26","兔兔与倒影","解谜","🐰🌙","同时控制镜像世界里的两只兔兔，想办法让它们一起回家。","2026-11-26-mirror-meadow","#a9e5ca","#808ec9","镜像 移动"],
+["DAY 003 · 11.25","月光温室","解谜","🌙🌱","旋转银色镜片，让月光照进温室，唤醒沉睡的小花。","2026-11-25-moon-greenhouse","#b4b1e7","#6791a2","反射 光线"],
+["DAY 002 · 11.24","云朵邮局","反应","☁️💌","信封滑进金色邮戳圈时点击对应颜色，挑战连击与节奏。","2026-11-24-cloud-post","#bcd7f2","#a18ac9","节奏 颜色 邮票"],
+["DAY 001 · 11.23","给夜空缝纽扣","创意","🌙🪡","拖动星星，让星光连成线，把破裂的夜空一针一针缝好。","2026-11-23-moon-mender","#8dadd3","#665c9d","连线 绘画 星星"]];
+const shelf=document.getElementById("shelf"),search=document.getElementById("search"),count=document.getElementById("count");let active="全部";
+function draw(){
+ const q=search.value.trim().toLowerCase();
+ const matching=games.filter(g=>(active==="全部"||g[2]===active)&&g.join(" ").toLowerCase().includes(q));
+ shelf.replaceChildren();count.textContent=matching.length===8?"共 8 份礼物，任你挑选 ✦":"找到 "+matching.length+" 款小游戏";
+ if(!matching.length){const d=document.createElement("div");d.className="noresult";d.textContent="暂时没有匹配的小游戏，换个关键词试试吧。";shelf.append(d);return;}
+ for(const g of matching){
+  const a=document.createElement("a");a.className="game";a.href="./"+g[5]+"/index.html";a.setAttribute("aria-label","开始玩 "+g[1]);
+  a.style.setProperty("--a",g[6]);a.style.setProperty("--b",g[7]);
+  a.innerHTML='<div class="art"><span class="emoji" aria-hidden="true">'+g[3]+'</span></div><div class="info"><div class="meta"><span>'+g[0]+'</span><span class="type">'+g[2]+'</span></div><div class="name">'+g[1]+'</div><p class="desc">'+g[4]+'</p><div class="play"><span>点击进入游戏</span><span aria-hidden="true">↗</span></div></div>';
+  shelf.append(a);
+ }
+}
+search.addEventListener("input",draw);
+document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>{const yes=x===b;x.classList.toggle("selected",yes);x.setAttribute("aria-pressed",String(yes))});draw()}));
+draw();
+</script>
+<script>
+(()=>{"use strict";
+const games=[
+["2026-11-30-firefly-atelier","萤火小织坊"],
+["2026-11-29-mochi-detective","糯米侦探社"],
+["2026-11-28-pudding-planet","布丁星球搬家"],
+["2026-11-27-sugar-records","星糖唱片店"],
+["2026-11-26-mirror-meadow","兔兔与倒影"],
+["2026-11-25-moon-greenhouse","月光温室"],
+["2026-11-24-cloud-post","云朵邮局"],
+["2026-11-23-moon-mender","给夜空缝纽扣"]];
+const OWNER_ID=134693733, API="https://api.github.com/repos/AshToIll/lily-games/issues/1/comments?per_page=100&page=";
+const $=id=>document.getElementById(id),select=$("review-game"),score=$("review-score"),comment=$("review-comment"),feedback=$("review-feedback");
+const valid=new Set(games.map(x=>x[0]));
+games.forEach(([id,name])=>{const opt=document.createElement("option");opt.value=id;opt.textContent=name;select.append(opt)});
+const moods={1:"💥 回炉重做！",2:"🥲 有点难评。",3:"🛠️ 需要很多修改。",4:"😑 不太好玩。",5:"🌱 勉强及格。",6:"🎈 还行，还不够上头。",7:"✨ 有潜力，再打磨！",8:"💖 挺好玩的！",9:"🌟 再来一局！",10:"🏆 GPT，允许你得意三秒。"};
+function draft(){return "游戏ID："+select.value+"\n评分："+score.value+"/10\n吐槽："+(comment.value.trim()||"暂时没有吐槽，先记个分！")}
+function drawForm(){$("review-number").innerHTML=score.value+' <small>/10</small>';$("review-mood").textContent=moods[Number(score.value)];$("review-preview").textContent=draft()}
+function changeGame(id){if(!valid.has(id))return;select.value=id;drawForm();$("reviews").scrollIntoView({behavior:"smooth",block:"start"})}
+select.addEventListener("change",drawForm);score.addEventListener("input",drawForm);comment.addEventListener("input",drawForm);
+$("review-copy").addEventListener("click",async()=>{
+ try{await navigator.clipboard.writeText(draft());feedback.textContent="✅ 评语已复制。接着打开 GitHub，登录后粘贴并提交评论！"}
+ catch(e){$("review-preview").parentElement.open=true;const range=document.createRange();range.selectNodeContents($("review-preview"));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);feedback.textContent="浏览器未允许自动复制。评语已经选中，可以手动复制，再去 GitHub 发布。"}
+});
+$("review-publish").addEventListener("click",()=>{feedback.textContent="GitHub 将验证登录身份；只有你亲自发布评论后，才会进入官方榜。"});
+const requested=new URLSearchParams(location.search).get("review");if(valid.has(requested)){select.value=requested;setTimeout(()=>{$("reviews").scrollIntoView({block:"start"})},100)}drawForm();
+function parse(body){
+ const id=(body.match(/^\s*游戏ID\s*[：:]\s*([a-z0-9-]+)\s*$/im)||[])[1];
+ const point=(body.match(/^\s*评分\s*[：:]\s*(10|[1-9])\s*\/\s*10\s*$/im)||[])[1];
+ if(!valid.has(id)||point===undefined)return null;
+ return {id,point:Number(point),note:((body.match(/^\s*吐槽\s*[：:]\s*(.*)$/im)||[])[1]||"未写吐槽").trim().slice(0,160)};
+}
+function rank(scores){
+ const rated=games.filter(g=>scores.has(g[0])).sort((a,b)=>scores.get(b[0]).point-scores.get(a[0]).point);
+ const others=games.filter(g=>!scores.has(g[0]));
+ $("rating-count").textContent=rated.length+" / 8";
+ $("rating-average").textContent=rated.length?(rated.reduce((sum,g)=>sum+scores.get(g[0]).point,0)/rated.length).toFixed(1):"—";
+ const box=$("rating-ranking");box.replaceChildren();let place=0;
+ for(const g of rated.concat(others)){
+  const [id,name]=g,entry=scores.get(id);
+  const btn=document.createElement("button");btn.className="review-rank";btn.type="button";btn.setAttribute("aria-label",entry?"查看或更新 "+name+" 的评分":"为 "+name+" 评分");
+  const no=document.createElement("span");no.className="no";no.textContent=entry?"#"+(++place):"·";
+  const text=document.createElement("span");text.className="details";const title=document.createElement("span");title.className="name";title.textContent=name;const note=document.createElement("span");note.className="comment";note.textContent=entry?entry.note:"候审中，还没有莉莉的评分";text.append(title,note);
+  const val=document.createElement("span");val.className="point"+(entry?"":" wait");val.textContent=entry?entry.point+" / 10":"待评分";
+  btn.append(no,text,val);btn.addEventListener("click",()=>changeGame(id));box.append(btn);
+ }
+}
+async function fetchRatings(){
+ $("rating-status").textContent="正在读取 GitHub 上的实名评论…";
+ try{
+  let comments=[],page=1;
+  for(;page<=10;page++){
+   const resp=await fetch(API+page,{headers:{Accept:"application/vnd.github+json"},cache:"no-store"});
+   if(!resp.ok)throw new Error("HTTP "+resp.status);
+   const batch=await resp.json();if(!Array.isArray(batch))throw new Error("返回格式异常");
+   comments=comments.concat(batch);if(batch.length<100)break;
+  }
+  const scores=new Map();
+  for(const c of comments){
+   if(c.user?.id!==OWNER_ID||String(c.user.login||"").toLowerCase()!=="ashtoill")continue;
+   const data=parse(String(c.body||""));if(!data)continue;
+   const when=Date.parse(c.updated_at||c.created_at||"")||0;const previous=scores.get(data.id);
+   if(!previous||when>previous.when||(when===previous.when&&c.id>previous.id))scores.set(data.id,{...data,when,id:c.id});
+  }
+  rank(scores);
+  $("rating-status").textContent=scores.size?"✅ 已核实 "+scores.size+" 款来自 AshToIll 的官方评分。":"已连接 GitHub 评审区。还没有莉莉亲自发表的有效评分，等你的第一条毒舌点评！";
+  if(page>10)$("rating-status").textContent+=" 评论较多，当前仅检查前 1000 条。";
+ }catch(e){
+  $("rating-status").textContent="暂时无法读取 GitHub 评分（"+String(e.message||e)+"），这不代表没有评分；请在 GitHub 查看原始评论。";
+  $("rating-count").textContent="—";$("rating-average").textContent="—";$("rating-ranking").replaceChildren();
+ }
+}
+$("rating-refresh").addEventListener("click",fetchRatings);
+fetchRatings();
+})();
+</script>
+</body></html>
