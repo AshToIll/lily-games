@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>给夜空缝纽扣 · 莉莉的每日小游戏礼物 001</title>
+<style>
+:root{color-scheme:dark;--rose:#ffc3df;--lilac:#d8ccff;--ink:#171631}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#f5eeff;background:radial-gradient(ellipse at 12% 0%,#46366c 0%,transparent 48%),radial-gradient(ellipse at 90% 90%,#603d65 0%,transparent 48%),#14132c;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:hidden}
+.page{max-width:1140px;margin:auto;padding:26px 24px 22px}.top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.eyebrow{font-size:12px;letter-spacing:.28em;font-weight:800;color:#f6b7d6}.title{margin:8px 0;font-size:clamp(25px,4vw,46px);line-height:1.16;font-weight:800;letter-spacing:.03em}.title em{font-style:normal;color:#ffd6e7}.sub{margin:8px 0 2px;color:#cfcae6;font-size:14px;line-height:1.8}.pill{padding:12px 17px;border:1px solid #ffffff35;background:#ffffff12;border-radius:100px;font-size:13px;color:#f7e4f8;white-space:nowrap;box-shadow:0 5px 30px #05041138}
+.bar{display:flex;align-items:stretch;gap:12px;margin:20px 0 14px}.stat{flex:1;min-width:0;background:#ffffff0c;border:1px solid #ffffff20;border-radius:17px;padding:12px 17px}.stat small{display:block;color:#bdb4d5;font-size:11px;letter-spacing:.12em}.stat strong{font-size:23px;display:block;margin-top:3px;font-variant-numeric:tabular-nums}.stage{border:1px solid #fff3;border-radius:25px;padding:8px;background:#ffffff0d;box-shadow:0 15px 70px #02000b66;position:relative;overflow:hidden}canvas{display:block;width:100%;height:auto;aspect-ratio:5/3;border-radius:19px;touch-action:none;cursor:crosshair;background:#161630}
+.bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-top:18px;color:#cfc8e3;font-size:13px}.hint{line-height:1.7;flex:1}.hint b{color:#fff0fb}.btn{cursor:pointer;border:0;border-radius:100px;padding:13px 22px;color:#332240;font-weight:800;background:linear-gradient(135deg,#ffe4ef,#c9ceff);box-shadow:0 6px 24px #f7a4ec35;transition:transform .15s,filter .15s;font-size:14px}.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}.btn:active{transform:translateY(1px)}
+footer{font-size:12px;color:#9891b6;margin-top:17px;text-align:center;line-height:1.7}.progress{height:7px;width:100%;background:#ffffff13;border-radius:100px;margin-top:8px;overflow:hidden}.progress>div{height:100%;background:linear-gradient(90deg,#ffafd4,#c5d9ff);width:0%;border-radius:100px;transition:width .35s}
+@media(max-width:600px){.page{padding:16px 12px}.pill{font-size:11px;padding:9px}.stat{padding:10px}.stat strong{font-size:19px}.stage{padding:5px;border-radius:16px}canvas{border-radius:12px}.bar{gap:6px;margin:13px 0}.hint{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="page">
+ <header class="top"><div><div class="eyebrow">LILY'S TINY UNIVERSE · DAY 001</div><h1 class="title">给夜空<em>缝纽扣</em> <span aria-hidden="true">✦</span></h1><p class="sub">夜空裂开了小口子。牵起星星的手，用一根光线，把宇宙轻轻缝好。</p></div><div class="pill">✉️ 今日礼物 · 2026.11.23</div></header>
+ <div class="bar"><div class="stat"><small>已修补的裂缝</small><strong id="count">0 / 9</strong><div class="progress"><div id="progress"></div></div></div><div class="stat"><small>剩余时间</small><strong id="clock">90 s</strong></div><div class="stat"><small>收集的星光</small><strong id="score">0 ✧</strong></div></div>
+ <div class="stage"><canvas id="sky" width="1000" height="600" aria-label="互动小游戏：从左侧发光纽扣拖动光线到对应颜色的右侧纽扣"></canvas></div>
+ <div class="bottom"><span class="hint"><b>玩法：</b>从左边的彩色星星按住拖到右边同色星星，沿着裂缝画得越贴近，缝线越漂亮、得分越高。<br>缝好 9 道裂缝，夜空就会送你一颗特别的月亮。</span><button class="btn" id="start">开始修补 ✦</button></div>
+ <footer>一份会发光的小礼物 · 单文件 HTML5 小游戏，无广告、无需联网 · © 莉莉的每日小游戏礼物盒</footer>
+</div>
+<script>
+(()=>{
+const cv=document.getElementById('sky'),cx=cv.getContext('2d'),W=1000,H=600;
+const E={count:document.getElementById('count'),clock:document.getElementById('clock'),score:document.getElementById('score'),progress:document.getElementById('progress'),btn:document.getElementById('start')};
+const palette=['#ffbedb','#fce7a4','#b6e8ff','#d8baff','#a6f1d6'];
+let mode='intro',score=0,done=0,remain=90,last=0,rifts=[],thread=null,particles=[],sewn=[],streak=0,glow=0,elapsed=0,voice=null,round=0;
+const rand=(a,b)=>a+Math.random()*(b-a), clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const stars=Array.from({length:150},()=>({x:rand(0,W),y:rand(0,H),r:rand(.3,1.9),p:rand(0,6.3),s:rand(.3,1.3)}));
+const motes=Array.from({length:32},()=>({x:rand(0,W),y:rand(0,H),r:rand(1,3),p:rand(0,6.3)}));
+function audio(notes){try{voice=voice||new (window.AudioContext||window.webkitAudioContext)();notes.forEach((n,i)=>{const o=voice.createOscillator(),g=voice.createGain(),t=voice.currentTime+i*.10;o.type='sine';o.frequency.setValueAtTime(n,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.08,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.34);o.connect(g);g.connect(voice.destination);o.start(t);o.stop(t+.36)})}catch(e){}}
+function makeRift(lane){const y=[170,305,438][lane]+rand(-22,22),x1=rand(125,240),x2=rand(720,885),dy=rand(-72,72);return {lane,color:palette[(round+lane)%palette.length],a:{x:x1,y:y},b:{x:x2,y:clamp(y+dy,100,510)},c1:{x:rand(340,455),y:y+rand(-95,95)},c2:{x:rand(570,695),y:y+rand(-95,95)},wiggle:rand(0,6),age:0};}
+function point(r,t){const u=1-t;return {x:u*u*u*r.a.x+3*u*u*t*r.c1.x+3*u*t*t*r.c2.x+t*t*t*r.b.x,y:u*u*u*r.a.y+3*u*u*t*r.c1.y+3*u*t*t*r.c2.y+t*t*t*r.b.y};}
+function smoothPath(r){cx.moveTo(r.a.x,r.a.y);cx.bezierCurveTo(r.c1.x,r.c1.y,r.c2.x,r.c2.y,r.b.x,r.b.y)}
+function fresh(){mode='playing';score=0;done=0;remain=90;round=0;streak=0;glow=0;thread=null;particles=[];sewn=[];rifts=[0,1,2].map(makeRift);E.btn.textContent='重新开始 ↻';update();audio([523,659,784]);}
+function update(){E.count.textContent=done+' / 9';E.clock.textContent=Math.ceil(remain)+' s';E.score.textContent=score+' ✧';E.progress.style.width=(done/9*100)+'%';}
+function p(x,y,color,n=18){for(let i=0;i<n;i++){let a=rand(0,Math.PI*2),s=rand(35,190);particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-30,life:rand(.4,.95),max:1,size:rand(1.3,4.1),color})}}
+function bell(x,y){cx.beginPath();cx.arc(x,y,19,0,Math.PI*2);cx.fillStyle='#221937';cx.fill();cx.strokeStyle='#ffffff6c';cx.lineWidth=1;cx.stroke();}
+function star(x,y,R,r,c,rot=0){cx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+rot+i*Math.PI/5,d=i%2?r:R;cx.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d)}cx.closePath();cx.fillStyle=c;cx.fill();}
+function background(t){
+ let g=cx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#221a4a');g.addColorStop(.46,'#1b204e');g.addColorStop(1,'#402046');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ for(const b of [{x:120,y:80,r:220,c:'#9b61c7'},{x:925,y:490,r:230,c:'#e56baf'},{x:690,y:70,r:180,c:'#456ac4'}]){let q=cx.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r);q.addColorStop(0,b.c+'36');q.addColorStop(1,b.c+'00');cx.fillStyle=q;cx.fillRect(0,0,W,H)}
+ // A sleeping moon grows brighter as the sky is repaired
+ const mx=865,my=115,mg=cx.createRadialGradient(mx,my,20,mx,my,127);mg.addColorStop(0,'#fff7c940');mg.addColorStop(1,'#fff7c900');cx.fillStyle=mg;cx.fillRect(mx-140,my-140,280,280);
+ cx.beginPath();cx.arc(mx,my,54,0,7);cx.fillStyle='#fce9c6';cx.shadowColor='#fff0cc';cx.shadowBlur=24+glow*18;cx.fill();cx.shadowBlur=0;
+ cx.beginPath();cx.arc(mx+19,my-15,50,0,7);cx.fillStyle='#232046';cx.fill();cx.strokeStyle='#ffd2eb48';cx.lineWidth=1;cx.stroke();
+ cx.fillStyle='#ffe7ce';cx.font='28px system-ui';if(done>=6)cx.fillText('♡',mx-23,my+7);
+ stars.forEach(s=>{let v=.55+.45*Math.sin(t*s.s+s.p);cx.globalAlpha=.2+.75*v;cx.beginPath();cx.arc(s.x,s.y,s.r*v,0,7);cx.fillStyle='#fef4ff';cx.fill()});cx.globalAlpha=1;
+ motes.forEach(s=>{const y=(s.y+Math.sin(t*.48+s.p)*12+H)%H;cx.globalAlpha=.25+.2*Math.sin(t+s.p);cx.beginPath();cx.arc(s.x,y,s.r,0,7);cx.fillStyle='#f9cbe5';cx.fill()});cx.globalAlpha=1;
+ // illustrated pastel clouds at bottom
+ for(let i=0;i<12;i++){const x=i*104-40+Math.sin(t*.2+i)*8,y=H-22+Math.sin(i*2)*11;cx.beginPath();cx.ellipse(x,y,86,42,0,0,7);cx.fillStyle=i%2?'#9f79b34a':'#b6a0df42';cx.fill()}
+}
+function sketch(r){cx.save();cx.shadowBlur=10;cx.shadowColor='#ff9fbc67';cx.lineWidth=8;cx.strokeStyle='#09091a8c';cx.beginPath();smoothPath(r);cx.stroke();cx.shadowBlur=0;cx.lineWidth=2;cx.setLineDash([9,9]);cx.strokeStyle='#ffb5d16c';cx.beginPath();smoothPath(r);cx.stroke();cx.setLineDash([]);
+ for(const [pt,isStart] of [[r.a,true],[r.b,false]]){const radius=18+2*Math.sin(elapsed*2+r.age+Number(isStart));cx.beginPath();cx.arc(pt.x,pt.y,radius+7,0,7);cx.fillStyle=r.color+'18';cx.fill();cx.strokeStyle=r.color+'80';cx.lineWidth=1.5;cx.stroke();bell(pt.x,pt.y);cx.shadowColor=r.color;cx.shadowBlur=18;star(pt.x,pt.y,11,5,r.color,elapsed*.2);cx.shadowBlur=0}cx.restore();}
+function stitched(r,i){cx.save();cx.beginPath();smoothPath(r);cx.strokeStyle=r.color;cx.lineWidth=5;cx.shadowColor=r.color;cx.shadowBlur=16;cx.stroke();cx.shadowBlur=0;cx.beginPath();smoothPath(r);cx.lineWidth=1.5;cx.strokeStyle='#fff7f6';cx.stroke();
+ for(let j=1;j<=18;j++){let q=point(r,j/19),q2=point(r,clamp(j/19+.002,0,1)),a=Math.atan2(q2.y-q.y,q2.x-q.x)+Math.PI/2;cx.beginPath();cx.moveTo(q.x-Math.cos(a)*7,q.y-Math.sin(a)*7);cx.lineTo(q.x+Math.cos(a)*7,q.y+Math.sin(a)*7);cx.strokeStyle='#fff1f7b5';cx.lineWidth=1.6;cx.stroke()}for(const q of [r.a,r.b]){star(q.x,q.y,12,5,r.color)}cx.restore();}
+function overlay(title,sub,small){cx.fillStyle='#0a0b20ac';cx.fillRect(0,0,W,H);cx.save();cx.textAlign='center';cx.shadowColor='#ffbfe1';cx.shadowBlur=20;cx.fillStyle='#ffe7f5';cx.font='bold 49px "PingFang SC",sans-serif';cx.fillText(title,W/2,245);cx.shadowBlur=0;cx.fillStyle='#e0d6f2';cx.font='21px "PingFang SC",sans-serif';cx.fillText(sub,W/2,295);cx.fillStyle='#c8bfe0';cx.font='16px sans-serif';cx.fillText(small,W/2,337);cx.restore();}
+function render(t){background(t);sewn.forEach(st=>stitched(st.r));rifts.forEach(sketch);
+ if(thread){let pts=thread.path;cx.save();cx.lineCap='round';cx.lineJoin='round';cx.beginPath();pts.forEach((pt,i)=>{if(i)cx.lineTo(pt.x,pt.y);else cx.moveTo(pt.x,pt.y)});cx.shadowColor=thread.r.color;cx.shadowBlur=13;cx.strokeStyle=thread.r.color;cx.lineWidth=4;cx.stroke();cx.shadowBlur=0;const last=pts.at(-1);if(last){star(last.x,last.y,9,3,'#fff9f3',t*.8)}cx.restore()}
+ particles.forEach(o=>{cx.globalAlpha=clamp(o.life/o.max,0,1);star(o.x,o.y,o.size*2,o.size*.8,o.color);});cx.globalAlpha=1;
+ if(mode==='intro')overlay('晚安，破掉的夜空','把星星缝回天上，让月亮重新发光。','按下「开始修补」，再从左侧星星拖线到右侧同色星星');
+ if(mode==='win')overlay('夜空终于睡着啦 ♡','你修好了 9 道裂缝，月亮偷偷送来一个拥抱。','收集星光 '+score+' ✧ · 今天的小宇宙属于你');
+ if(mode==='lost')overlay('夜空打了一个哈欠','时间用完啦，不过缝好的星光都还亮着。','已经修补 '+done+' 道裂缝 · 再试试，宇宙会等你');
+}
+function playComplete(){mode='win';E.btn.textContent='再缝一片夜空 ↻';audio([523,659,784,1046,1318])}
+function release(x,y){if(!thread)return;const r=thread.r,near=dist({x,y},r.b)<45;
+ if(near&&thread.path.length>4){let errors=0,ss=0;for(let i=0;i<thread.path.length;i+=Math.max(1,Math.floor(thread.path.length/30))){const q=thread.path[i];let best=1000;for(let j=0;j<=40;j++)best=Math.min(best,dist(q,point(r,j/40)));errors+=best;ss++}let precision=clamp(100-Math.round(errors/Math.max(1,ss)*1.4),20,100);streak++;const gain=70+Math.floor(precision*.65)+Math.min(streak,5)*10;score+=gain;done++;glow=Math.min(1,done/9);sewn.push({r});p(r.b.x,r.b.y,r.color,35);p(r.a.x,r.a.y,r.color,20);audio([440+done*24,554+done*19,659+done*17]);rifts=rifts.filter(a=>a!==r);round++;if(done<9){rifts.push(makeRift(r.lane))}else playComplete();}
+ else{streak=0;p(x,y,'#f9a4bb',7);audio([262]);}thread=null;update()}
+function inputPoint(e){const rect=cv.getBoundingClientRect();return{x:(e.clientX-rect.left)*W/rect.width,y:(e.clientY-rect.top)*H/rect.height}}
+cv.addEventListener('pointerdown',e=>{if(mode!=='playing')return;const q=inputPoint(e);let r=rifts.find(r=>dist(r.a,q)<42);if(!r)return;thread={r,path:[r.a,q]};cv.setPointerCapture(e.pointerId);e.preventDefault()});
+cv.addEventListener('pointermove',e=>{if(!thread)return;const q=inputPoint(e);if(dist(q,thread.path.at(-1))>3)thread.path.push(q)});
+cv.addEventListener('pointerup',e=>{if(!thread)return;release(...Object.values(inputPoint(e)));});
+cv.addEventListener('pointercancel',()=>{thread=null});
+E.btn.addEventListener('click',fresh);
+function tick(now){const dt=last?Math.min(.05,(now-last)/1000):0;last=now;elapsed+=dt;
+ if(mode==='playing'){remain=Math.max(0,remain-dt);if(remain<=0){mode='lost';thread=null;E.btn.textContent='再试一次 ↻'}E.clock.textContent=Math.ceil(remain)+' s'}
+ for(let i=particles.length-1;i>=0;i--){const o=particles[i];o.x+=o.vx*dt;o.y+=o.vy*dt;o.vy+=75*dt;o.life-=dt;if(o.life<=0)particles.splice(i,1)}render(elapsed);requestAnimationFrame(tick)}
+requestAnimationFrame(tick);update();
+})();
+</script>
+</body></html>
