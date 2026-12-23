@@ -2,14 +2,35 @@
 
 独立 HTML5 小游戏合集。点击网站首页的游戏卡片即可游玩，支持桌面与移动浏览器，无需服务器后端。
 
-- 2026-11-23 给夜空缝纽扣（Moon Mender）
-- 2026-11-24 云朵邮局（Cloud Post）
-- 2026-11-25 月光温室（Moon Greenhouse）
-- 2026-11-26 兔兔与倒影（Mirror Meadow）
-- 2026-11-27 星糖唱片店（Sugar Records）
-- 2026-11-28 布丁星球搬家（Pudding Planet）
-- 2026-11-29 糯米侦探社（Mochi Detective）
-- 2026-11-30 萤火小织坊（Firefly Atelier）
+- 2026-11-23 [给夜空缝纽扣](2026-11-23-moon-mender/index.html)
+- 2026-11-24 [云朵邮局](2026-11-24-cloud-post/index.html)
+- 2026-11-25 [月光温室](2026-11-25-moon-greenhouse/index.html)
+- 2026-11-26 [兔兔与倒影](2026-11-26-mirror-meadow/index.html)
+- 2026-11-27 [星糖唱片店](2026-11-27-sugar-records/index.html)
+- 2026-11-28 [布丁星球搬家](2026-11-28-pudding-planet/index.html)
+- 2026-11-29 [糯米侦探社](2026-11-29-mochi-detective/index.html)
+- 2026-11-30 [萤火小织坊](2026-11-30-firefly-atelier/index.html)
+- 2026-12-01 [月兔夜班面包房](2026-12-01-moon-bakery/index.html)
+- 2026-12-02 [水獭染坊](2026-12-02-otter-dye-house/index.html)
+- 2026-12-03 [蜗牛潮汐渡口](2026-12-03-snail-tide/index.html)
+- 2026-12-04 [刺猬的冬日拼布](2026-12-04-hedgehog-quilt/index.html)
+- 2026-12-05 [狐狸的套色印刷铺](2026-12-05-fox-printshop/index.html)
+- 2026-12-06 [蝙蝠的回声寻宝](2026-12-06-bat-echo/index.html)
+- 2026-12-07 [鼠鼠奶酪编组站](2026-12-07-mouse-switchyard/index.html)
+- 2026-12-08 [企鹅极光拍卖会](2026-12-08-penguin-auction/index.html)
+- 2026-12-09 [水母洋流剧场](2026-12-09-jellyfish-orchestra/index.html)
+- 2026-12-11 [水豚浮桥事务所](2026-12-11-capybara-bridge/index.html)
+- 2026-12-13 [兔兔时间胶囊](2026-12-13-rabbit-time-capsule/index.html)
+- 2026-12-14 [猫咪天气裁缝](2026-12-14-kitten-weather/index.html)
+- 2026-12-15 [松鼠的影子剧院](2026-12-15-squirrel-shadow/index.html)
+- 2026-12-16 [小熊的蜂蜜电台](2026-12-16-honey-radio/index.html)
+- 2026-12-17 [午夜证词](2026-12-17-midnight-testimony/index.html)
+- 2026-12-18 [潮汐化石商店](2026-12-18-fossil-tide/index.html)
+- 2026-12-19 [牛丸不服输](2026-12-19-beefball-legacy/index.html)
+- 2026-12-20 [鸡蛋仔 · 缩炉派对](2026-12-20-waffle-beat/index.html)
+- 2026-12-21 [夏末 · 影子回信](2026-12-21-shadow-tide/index.html)
+- 2026-12-22 [大小姐的伪证茶会](2026-12-22-lying-tea-party/index.html)
+- 2026-12-23 [伊莉雅 · 冻结的第七秒](2026-12-23-illya-frozen-minute/index.html)
 
 ## 公开说明
 
